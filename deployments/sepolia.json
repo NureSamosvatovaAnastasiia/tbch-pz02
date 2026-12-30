@@ -1,0 +1,12 @@
+{
+  "network": "sepolia",
+  "chainId": 11155111,
+  "deployer": "0x6847B803E07Ce7B4a8731c6A8838871054A8Fd96",
+  "arbiter": "0x6847B803E07Ce7B4a8731c6A8838871054A8Fd96",
+  "reviewPeriod": "259200",
+  "arbiterTimeout": "1209600",
+  "token": "0x572d279bE73855f19819c9f0a1c4984E2CCb8696",
+  "registry": "0x20d62d289dc1D0Bf86Dc21dd25865e2E85887b98",
+  "escrow": "0xd62E543544c1F1eE6746B2b80E2831bF3a5983b5",
+  "deployBlock": 12444082
+}

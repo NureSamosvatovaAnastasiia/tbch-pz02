@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.24;
+
+import {ERC20} from "@openzeppelin/contracts/token/ERC20/ERC20.sol";
+import {IHookReceiver} from "./IHookReceiver.sol";
+
+/// @title ТІЛЬКИ ДЛЯ ТЕСТІВ: ERC-20 з викликом хука в отримувача (як ERC-777).
+/// @dev Звичайний ERC-20 не дає отримувачеві керування під час transfer, тому для
+///      демонстрації повторного входу потрібен токен із зворотним викликом.
+contract HookToken is ERC20 {
+    constructor() ERC20("Hook Token", "HOOK") {}
+
+    function mint(address to, uint256 amount) external {
+        _mint(to, amount);
+    }
+
+    function _update(address from, address to, uint256 value) internal override {
+        super._update(from, to, value);
+        if (from != address(0) && to.code.length > 0) {
+            // Помилку хука ігноруємо: контракти без хука просто не реагують.
+            try IHookReceiver(to).onTokensReceived(from, value) {} catch {}
+        }
+    }
+}

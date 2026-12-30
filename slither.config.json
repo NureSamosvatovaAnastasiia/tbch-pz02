@@ -1,0 +1,5 @@
+{
+  "filter_paths": "node_modules|contracts/mocks|contracts/vulnerable",
+  "exclude_informational": false,
+  "exclude_optimization": false
+}

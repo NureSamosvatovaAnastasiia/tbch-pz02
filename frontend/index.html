@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EscrowPay — ескроу для оплати послуг</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="netWarn" class="banner warn hidden">
+    Неправильна мережа. Потрібна: <span id="netWant"></span>.
+    <button id="btnSwitch" class="secondary" style="background:#fff">Перемкнути мережу</button>
+  </div>
+  <div id="pausedBanner" class="banner err hidden">⏸ Контракт призупинено адміністратором — транзакції тимчасово недоступні.</div>
+
+  <header>
+    <h1>EscrowPay</h1>
+    <div class="row">
+      <span id="netBadge" class="badge">не підключено</span>
+      <span id="accBadge" class="badge hidden"></span>
+      <span id="roleBadges"></span>
+      <button id="btnConnect">Підключити MetaMask</button>
+    </div>
+  </header>
+
+  <main id="app" class="hidden">
+    <section class="card">
+      <h2>Гаманець</h2>
+      <p>Баланс: <b id="balance">—</b> EPT</p>
+      <p>До виведення з ескроу: <b id="pending">—</b> EPT</p>
+      <div class="row">
+        <button id="btnClaim" class="secondary">Отримати 1000 EPT (кран)</button>
+        <button id="btnWithdraw">Забрати кошти з ескроу</button>
+      </div>
+      <p class="muted">Кошти після угод не розсилаються автоматично: кожен отримувач сам забирає свою виплату.</p>
+    </section>
+
+    <section class="card">
+      <h2>Профіль і репутація</h2>
+      <div id="profileBox"></div>
+      <div id="registerBox" class="hidden">
+        <label for="regName">Ім'я (до 32 символів)</label>
+        <input id="regName" maxlength="32" placeholder="Напр., Олена">
+        <p><button id="btnRegister">Зареєструватися</button></p>
+      </div>
+    </section>
+
+    <section class="card" id="createCard">
+      <h2>Нова угода (внести депозит)</h2>
+      <label for="cProvider">Адреса виконавця (має бути зареєстрований)</label>
+      <input id="cProvider" placeholder="0x…">
+      <label for="cAmount">Сума, EPT</label>
+      <input id="cAmount" type="number" min="0" step="any" placeholder="100">
+      <label for="cMinutes">Строк виконання, хвилин</label>
+      <input id="cMinutes" type="number" min="1" value="60">
+      <label for="cDesc">Опис завдання: IPFS CID (Qm…) або довільний текст</label>
+      <input id="cDesc" placeholder="Qm… або «Зробити логотип»">
+      <p class="muted">У контракті зберігається лише 32-байтовий дайджест CID. Для тексту береться SHA-256.</p>
+      <button id="btnCreate">Створити угоду</button>
+    </section>
+
+    <section class="card">
+      <h2>Статус транзакцій</h2>
+      <div id="txLog" class="muted">Поки порожньо.</div>
+    </section>
+
+    <section class="card wide">
+      <h2>Мої угоди</h2>
+      <div id="deals" class="muted">Завантаження…</div>
+    </section>
+
+    <section class="card wide hidden" id="arbiterCard">
+      <h2>Панель арбітра: відкриті спори</h2>
+      <div id="disputes" class="muted">Немає спорів.</div>
+    </section>
+
+    <section class="card hidden" id="adminCard">
+      <h2>Адміністрування</h2>
+      <p class="muted">Аварійна зупинка всіх функцій, що змінюють стан.</p>
+      <div class="row"><button id="btnPause">Поставити на паузу</button><button id="btnUnpause" class="secondary">Зняти з паузи</button></div>
+    </section>
+
+    <section class="card">
+      <h2>Журнал подій контракту</h2>
+      <div id="eventLog" class="muted">Очікуємо події…</div>
+    </section>
+
+    <section class="card wide">
+      <h2>Реєстр користувачів</h2>
+      <div id="users" class="muted">Завантаження…</div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.4/dist/ethers.umd.min.js"></script>
+  <script src="config.js"></script>
+  <script src="abi.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

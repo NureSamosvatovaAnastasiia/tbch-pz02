@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    name: Тести, покриття, газ
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npx hardhat compile
+      - name: Тести
+        run: npx hardhat test
+      - name: Покриття (поріг 90 % для рядків і гілок)
+        run: npm run coverage
+      - name: Звіт про газ
+        run: npx cross-env REPORT_GAS=true GAS_REPORT_FILE=gas-report.txt hardhat test
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            coverage/
+            gas-report.txt
+
+  slither:
+    name: Статичний аналіз Slither
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - uses: crytic/slither-action@v0.4.0
+        id: slither
+        with:
+          node-version: 20
+          slither-config: slither.config.json
+          fail-on: none
+          sarif: results.sarif
+      - name: Текстовий звіт Slither
+        run: |
+          pip install slither-analyzer solc-select
+          solc-select install 0.8.24 && solc-select use 0.8.24
+          slither . --config-file slither.config.json > slither-report.txt 2>&1 || true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: slither-report
+          path: slither-report.txt
